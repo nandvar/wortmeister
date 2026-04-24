@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#0d0d1a"/>
+    </linearGradient>
+    <linearGradient id="neonLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff4080"/>
+      <stop offset="50%" style="stop-color:#ff4080"/>
+      <stop offset="100%" style="stop-color:#00f0e0"/>
+    </linearGradient>
+    <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff4080"/>
+      <stop offset="100%" style="stop-color:#ff6090"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="none" stroke="#59267a" stroke-width="3"/>
+
+  <!-- Grid lines (retro 80s perspective grid) -->
+  <g opacity="0.15" stroke="#ff4080" stroke-width="1">
+    <line x1="56" y1="380" x2="256" y2="280"/>
+    <line x1="456" y1="380" x2="256" y2="280"/>
+    <line x1="96" y1="440" x2="256" y2="280"/>
+    <line x1="416" y1="440" x2="256" y2="280"/>
+    <line x1="56" y1="340" x2="456" y2="340"/>
+    <line x1="56" y1="380" x2="456" y2="380"/>
+    <line x1="56" y1="420" x2="456" y2="420"/>
+    <line x1="56" y1="460" x2="456" y2="460"/>
+  </g>
+
+  <!-- Neon horizontal line -->
+  <rect x="80" y="300" width="352" height="3" rx="1.5" fill="url(#neonLine)" filter="url(#glow)"/>
+
+  <!-- Big W letter -->
+  <text x="256" y="260" font-family="Menlo, Courier, monospace" font-size="220" font-weight="bold"
+        fill="url(#wGrad)" text-anchor="middle" filter="url(#glowStrong)">W</text>
+
+  <!-- Glow behind W -->
+  <text x="256" y="260" font-family="Menlo, Courier, monospace" font-size="220" font-weight="bold"
+        fill="#ff4080" text-anchor="middle" opacity="0.25" filter="url(#glowStrong)">W</text>
+
+  <!-- Small subtitle -->
+  <text x="256" y="340" font-family="Menlo, Courier, monospace" font-size="28" font-weight="bold"
+        fill="#00f0e0" text-anchor="middle" letter-spacing="8" filter="url(#glow)">WORTMEISTER</text>
+
+  <!-- Decorative dots -->
+  <circle cx="100" cy="130" r="3" fill="#ff4080" opacity="0.5"/>
+  <circle cx="412" cy="130" r="3" fill="#00f0e0" opacity="0.5"/>
+  <circle cx="100" cy="430" r="3" fill="#00f0e0" opacity="0.3"/>
+  <circle cx="412" cy="430" r="3" fill="#ff4080" opacity="0.3"/>
+</svg>
