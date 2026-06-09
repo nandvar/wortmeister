@@ -3,6 +3,7 @@ import SwiftUI
 
 final class FloatingPanel: NSPanel {
     var onDismiss: (() -> Void)?
+    var onKeyPress: ((String) -> Void)?
 
     private var clickMonitor: Any?
     private var localKeyMonitor: Any?
@@ -34,7 +35,7 @@ final class FloatingPanel: NSPanel {
         let panelSize = frame.size
         let origin = NSPoint(
             x: visibleFrame.midX - panelSize.width / 2,
-            y: visibleFrame.midY - panelSize.height / 2
+            y: visibleFrame.minY + visibleFrame.height * 0.7 - panelSize.height / 2
         )
         setFrameOrigin(origin)
         makeKeyAndOrderFront(nil)
@@ -48,7 +49,7 @@ final class FloatingPanel: NSPanel {
         let panelSize = frame.size
         let origin = NSPoint(
             x: visibleFrame.midX - panelSize.width / 2,
-            y: visibleFrame.midY - panelSize.height / 2
+            y: visibleFrame.minY + visibleFrame.height * 0.7 - panelSize.height / 2
         )
         setFrameOrigin(origin)
     }
@@ -61,6 +62,10 @@ final class FloatingPanel: NSPanel {
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53 {
             onDismiss?()
+            return
+        }
+        if let chars = event.charactersIgnoringModifiers {
+            onKeyPress?(chars)
             return
         }
         super.keyDown(with: event)

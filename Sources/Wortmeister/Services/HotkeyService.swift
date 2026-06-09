@@ -3,9 +3,10 @@ import AppKit
 final class HotkeyService {
     private var timer: Timer?
     private var lastChangeCount: Int
-    private var lastCopyTime: Date?
+    private var copyTimestamps: [Date] = []
     private var paused = false
-    var onHotkeyPressed: (() -> Void)?
+
+    var onDoubleCopy: (() -> Void)?
 
     init() {
         self.lastChangeCount = NSPasteboard.general.changeCount
@@ -24,10 +25,11 @@ final class HotkeyService {
 
     func pause(for duration: TimeInterval = 1.0) {
         paused = true
+        copyTimestamps.removeAll()
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
             self?.paused = false
             self?.lastChangeCount = NSPasteboard.general.changeCount
-            self?.lastCopyTime = nil
+            self?.copyTimestamps.removeAll()
         }
     }
 
@@ -38,11 +40,12 @@ final class HotkeyService {
         lastChangeCount = current
 
         let now = Date()
-        if let last = lastCopyTime, now.timeIntervalSince(last) < Constants.doubleTapInterval {
-            lastCopyTime = nil
-            onHotkeyPressed?()
-        } else {
-            lastCopyTime = now
+        copyTimestamps.removeAll { now.timeIntervalSince($0) > Constants.doubleTapInterval }
+        copyTimestamps.append(now)
+
+        if copyTimestamps.count >= 2 {
+            copyTimestamps.removeAll()
+            onDoubleCopy?()
         }
     }
 
